@@ -1,0 +1,120 @@
+  :root {
+    color-scheme: dark;
+    --fundal: #0b1322;
+    --suprafata: #131e33;
+    --text: #e4ecf8;
+    --text2: #a5b5cf;
+    --titlu: #ffffff;
+    --accent: #8ccbfa;
+    --linie: #26344f;
+    --bara: #0b1322;
+    --bara-text: #e4ecf8;
+    --antet-1: #061330;
+    --antet-2: #0a2350;
+    --antet-text: #ffffff;
+    --antet-text2: #d8ecff;
+    --fascie: #7ec8fc;
+    --buton: #1f62b4;
+    --buton-text: #ffffff;
+    --lumina: #3492e8;
+    --lumina-buton: #2f7fd0;
+    --lumina-tarie: 0.55;
+    --muchie: rgba(255, 255, 255, 0.14);
+    --umbra: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.4);
+    --bara-umbra: var(--umbra);
+    --bara-sticla: rgba(11, 19, 34, 0.76);
+    --bara-margine: rgba(150, 190, 240, 0.22);
+    --coboara: rgba(44, 116, 214, 0.3);
+    --dunga: rgba(126, 190, 255, 0.055);
+  }
+ .sticla { background: url("/imagini/cer_sticla.webp") 30% 70% / 135% auto no-repeat, linear-gradient(150deg, #08306b, #1c6fb8 55%, #0c4a86); } 
+@media (forced-colors: none) {
+  :root .p-transparency .pc-uri > .pc:first-child, :root .p-transparency .pc-uri .aero {
+    border-color: rgba(3, 9, 20, 0.9); box-shadow: inset 0 0 0 1px rgba(186, 220, 255, 0.34), 0 1px 3px rgba(0, 0, 0, 0.5), 0 14px 34px rgba(0, 0, 0, 0.45);
+    background: linear-gradient(115deg, rgba(190, 222, 255, 0.24) 16%, rgba(190, 222, 255, 0.07) 16%, rgba(190, 222, 255, 0.02) 52%, rgba(190, 222, 255, 0.17) 52%, rgba(190, 222, 255, 0.05) 78%), linear-gradient(#24446f, #1a3357);
+  }
+  :root .p-transparency .pc-uri > .pc:first-child h3, :root .p-transparency .pc-uri .aero h3 { color: #eef6ff; text-shadow: 0 0 0.35em #0b1a30, 0 0 0.7em #0b1a30, 0 0 1.2em #0b1a30; }
+  :root .p-transparency .pc-uri > .pc:first-child .fisa, :root .p-transparency .pc-uri .aero .fisa { border-color: rgba(3, 9, 20, 0.85); box-shadow: 0 0 0 1px rgba(186, 220, 255, 0.2); }
+}
+@media (min-width: 40.01rem) {
+  [data-style="2009"] .mod ul { border-color: rgba(2, 8, 20, 0.95); box-shadow: inset 0 0 0 1px rgba(160, 200, 250, 0.3), 0 6px 20px rgba(0, 0, 0, 0.6); background: rgba(13, 27, 54, 0.97); }
+  [data-style="2009"] .mod input:hover + label, [data-style="2009"] .mod input:checked + label { border-color: #3a6aa6; background: linear-gradient(#1d3a66, #16305a); }
+}
+ :root { --muchie-aprinsa: rgba(140, 214, 255, 0.95); } 
+@media (forced-colors: none) {
+  :root {
+    --win11: 32, 34, 38; --win11-text: #ffffff; --win11-text2: #c5cad2; --win11-margine: rgba(255, 255, 255, 0.14); --win11-linie: rgba(255, 255, 255, 0.08); --win11-rand: rgba(255, 255, 255, 0.04);
+    --win11-umbra: 0 2px 6px rgba(0, 0, 0, 0.4), 0 18px 40px rgba(0, 0, 0, 0.5); --win11-cer: url("/imagini/mica_noapte.webp");
+  }
+}
+@media (min-width: 40.01rem) and (forced-colors: none) {
+ :root { --ecran: url("/imagini/cer_sticla.webp"); } 
+}
+  :root[data-style="2009"] {
+    color-scheme: dark; --fundal: #0a1630; --suprafata: #12233f; --text: #e6eefa; --text2: #a9bddb; --titlu: #a9cdfb; --accent: #8cc4ff; --linie: #2f4a74;
+    --antet-text: #ffffff; --antet-text2: #dfeafa; --antet-1: #14233f; --antet-2: #1a2f52; --buton: #22406b; --buton-text: #eaf3ff; --lumina: #2f86dc; --lumina-buton: #2f7fd0;
+  }
+  [data-style="2009"] body { background: #0b1d3c; }
+  [data-style="2009"] body::before { background: url("/imagini/granula.png"), url("/imagini/cer_noapte.webp") 50% 50% / cover no-repeat, linear-gradient(#050c1e, #1e4a7c); }
+  [data-style="2009"] a:not(.buton):not(.lumina) { text-decoration-color: rgba(140, 196, 255, 0.5); }
+  [data-style="2009"] main { border-color: rgba(2, 8, 20, 0.95); box-shadow: inset 0 0 0 1px rgba(160, 200, 250, 0.38), 0 1px 3px rgba(0, 0, 0, 0.6), 0 14px 40px rgba(0, 4, 16, 0.65); }
+  [data-style="2009"] main::before { background: linear-gradient(rgba(70, 98, 146, 0.5), rgba(38, 62, 104, 0.58) 24rem, rgba(34, 58, 98, 0.6)); }
+  [data-style="2009"] .antet .fascie { opacity: 0.14; }
+  [data-style="2009"] .antet h1 { text-shadow: 0 0 0.12em rgba(3, 10, 28, 0.85), 0 0 0.35em rgba(3, 10, 28, 0.7); }
+  [data-style="2009"] .antet .sub, [data-style="2009"] .antet .lead { text-shadow: 0 0 0.25em rgba(3, 10, 28, 0.9), 0 0 0.6em rgba(3, 10, 28, 0.75); }
+  [data-style="2009"] .corp { border-color: #2d4d7a; box-shadow: 0 0 0 1px rgba(150, 190, 240, 0.2); }
+  [data-style="2009"] .corp::before { background: rgba(8, 18, 42, 0.88); }
+  [data-style="2009"] .p-notfound main::after { background: #23282f; }
+  [data-style="2009"] .limbi ul { border-color: rgba(2, 8, 20, 0.95); box-shadow: inset 0 0 0 1px rgba(160, 200, 250, 0.3), 0 6px 20px rgba(0, 0, 0, 0.6); background: rgba(13, 27, 54, 0.95); }
+  [data-style="2009"] .limbi li a:hover, [data-style="2009"] .limbi li a[aria-current] { border-color: #3a6aa6; background: linear-gradient(#1d3a66, #16305a); }
+  [data-style="2009"] .pc { border-color: #34527f; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+  [data-style="2009"] .pc h3 { border-bottom-color: #34527f; background: linear-gradient(#2a4670 0, #22406b 50%, #1a345b 50%, #213f6b 100%); }
+  [data-style="2009"] .buton { border-color: #4a78b4; box-shadow: inset 0 0 0 1px rgba(170, 210, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.5); background: linear-gradient(#335a90 0, #28497a 50%, #1c3862 50%, #27497b 100%); }
+  [data-style="2009"] .buton:active { background: linear-gradient(#1a3358 0, #1d3a64 50%, #1c3862 50%, #27497b 100%); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7); }
+  .js[data-style="2009"] .progres { border-color: #3c5677; background: linear-gradient(#26384f 0, #1b2b40 48%, #142234 50%, #1d2e45 100%); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+  [data-style="2009"] .progres i { background: linear-gradient(#3f8f33 0, #2f7d25 46%, #1f6b16 50%, #2f8a22 100%); box-shadow: inset 0 0 0 1px rgba(190, 255, 170, 0.35); }
+  [data-style="2009"] .progres b { background: linear-gradient(90deg, transparent, rgba(150, 255, 130, 0.35), transparent); }
+  [data-style="2009"] .comparatie { border-color: #3c5677; box-shadow: inset 0 0 0 1px rgba(160, 200, 250, 0.3), 0 1px 4px rgba(0, 0, 0, 0.5); }
+  [data-style="2009"] .subsol { border-top-color: #04101f; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); background: linear-gradient(rgba(30, 54, 92, 0.94), rgba(12, 28, 54, 0.96)); }
+  .sticla .rama { background: linear-gradient(112deg, rgba(120, 160, 220, 0.24), rgba(60, 96, 156, 0.2) 26%, rgba(110, 150, 210, 0.2) 26.4%, rgba(30, 58, 108, 0.34) 52%, rgba(24, 48, 92, 0.5)); box-shadow: inset 0 0 0 1px rgba(190, 220, 255, 0.5), 0 2px 5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.6); }
+  .sticla .titlu { background: radial-gradient(34% 60% at 17% 50%, rgba(120, 170, 235, 0.5), transparent); }
+  .sticla .lista { border-color: rgba(3, 10, 24, 0.8); background: repeating-linear-gradient(transparent 0 9%, rgba(120, 175, 240, 0.5) 9% 12%, transparent 12% 18%) 40% 50% / 66% 78% no-repeat, linear-gradient(#14284a, #0f2140); }
+  .sticla .foaie { border-color: rgba(3, 10, 24, 0.8); background: linear-gradient(#26446f, #1c3761) 12% 18% / 34% 26% no-repeat, linear-gradient(#2b5f9c, #1e4a80) 86% 18% / 40% 26% no-repeat, repeating-linear-gradient(rgba(150, 185, 230, 0.4) 0 5%, transparent 5% 20%) 50% 84% / 84% 38% no-repeat, #0c1a33; }
+  .plat { background: #143a63; }
+  .plat .rama { background: #16181c; }
+  .plat .titlu { background: #0d2947; }
+  .plat .lista { background: repeating-linear-gradient(transparent 0 9%, #5d6d7f 9% 12%, transparent 12% 18%) 40% 50% / 66% 78% no-repeat, #20242a; }
+  .plat .foaie { background: linear-gradient(#333a44, #333a44) 12% 18% / 34% 26% no-repeat, linear-gradient(#22609c, #22609c) 86% 18% / 40% 26% no-repeat, repeating-linear-gradient(#4b545f 0 5%, transparent 5% 20%) 50% 84% / 84% 38% no-repeat, #16181c; }
+  .comparatie .linie { background: #9cc8f5; }
+  .linie::after { background: linear-gradient(#cfe4fb, #cfe4fb) 36% 50% / 2px 38% no-repeat, linear-gradient(#cfe4fb, #cfe4fb) 64% 50% / 2px 38% no-repeat, #21426f; box-shadow: 0 0 0 1px rgba(180, 215, 255, 0.7), 0 3px 9px rgba(0, 0, 0, 0.6); }
+  .p-story .desen { --deasupra: linear-gradient(90deg, #041029, #020b26 7%, #040f2b 21%, #091e42 43%, #0c234d 49%, #0d2551 61%, #0c2753 82%, #0c2755 87%, #0b2450 91%, #0b2450); }
+  .p-licenses .desen { --deasupra: linear-gradient(90deg, #030d27, #051230 8%, #030e2a 15%, #04112f 27%, #091e44 50%, #0c234d 55%, #0b244f 66%, #0a234d 86%, #0c2651 90%, #0a204a 95%, #0c234d); }
+  @media (min-width: 176rem) {
+    .desen { --dincolo: linear-gradient(#0b234e, #0b2450, #0b2450, #0b2450, #0b244e, #0a234c, #091f47, #081b40, #071a40); }
+    .p-home .desen { --dincolo: linear-gradient(#0c2755, #0d2856, #0d2856, #0c2755, #0c2550, #0a2149, #091e44, #091d46, #081b42); }
+    .p-story .desen { --dincolo: linear-gradient(#0c2450, #0b244f, #0a234b, #091e44, #071a3d, #061838, #051436, #051436, #031234); }
+  }
+  ::selection { background: #2a5fa8; color: #ffffff; }
+ [data-style="2009"] .corp::before { background: rgba(8, 18, 42, 0.88); } 
+@media (prefers-reduced-motion: no-preference) {
+  .trecere { --podea: 10, 34, 78; }
+  .tr-zid { background: linear-gradient(rgba(2, 8, 24, 0.55), transparent 10%, transparent 93%, rgba(2, 8, 24, 0.45)), url("/imagini/trecerea/zid.webp") 0 0 / 100% 100%; filter: brightness(0.74); }
+  .tr-perete {
+    background: linear-gradient(118deg, transparent 13%, rgba(190, 225, 255, 0.13) 13.2%, rgba(190, 225, 255, 0.13) 18%, transparent 18.2%, transparent 19.4%, rgba(190, 225, 255, 0.07) 19.6%, rgba(190, 225, 255, 0.07) 21%, transparent 21.2%, transparent 78%,
+        rgba(190, 225, 255, 0.1) 78.2%, rgba(190, 225, 255, 0.1) 82%, transparent 82.2%),
+      radial-gradient(40% 125% at 50% 26%, rgba(110, 190, 255, 0.46), transparent), linear-gradient(rgba(120, 180, 255, 0.12), transparent 36%, rgba(2, 8, 30, 0.62));
+  }
+  .tr-cer {
+    filter: none;
+    background: radial-gradient(11% 92% at 17% 96%, rgba(64, 230, 170, 0.52), transparent), radial-gradient(8% 74% at 27% 92%, rgba(92, 240, 196, 0.44), transparent), radial-gradient(13% 98% at 41% 98%, rgba(52, 212, 176, 0.46), transparent),
+      radial-gradient(9% 78% at 55% 94%, rgba(80, 232, 200, 0.36), transparent), radial-gradient(14% 94% at 71% 98%, rgba(56, 184, 214, 0.44), transparent), radial-gradient(9% 70% at 84% 92%, rgba(84, 206, 226, 0.32), transparent),
+      radial-gradient(60% 62% at 58% 26%, rgba(112, 88, 226, 0.3), transparent), linear-gradient(#050f2a, #0a2a4c 80%, #0f3a55);
+  }
+  .tr-luciu { opacity: 0.42; }
+  .tr-studio { background: linear-gradient(118deg, transparent 38%, rgba(90, 150, 220, 0.16) 38.2%, rgba(90, 150, 220, 0.16) 47%, transparent 47.2%, transparent 50%, rgba(90, 150, 220, 0.1) 50.2%, rgba(90, 150, 220, 0.1) 53%, transparent 53.2%), linear-gradient(100deg, #050f28, #0d3168); }
+  .tr-pata2009 { background: linear-gradient(90deg, #123a63, #16263f 7%, #16263f 93%, #123a63); }
+  .tr-patamodern { background: linear-gradient(90deg, #101a2c, #121d31 12%, #121d31 88%, #101a2c); }
+  .tr-podea { background: linear-gradient(rgba(var(--podea), 0.85), rgba(var(--podea), 0.3) 40%, transparent); }
+  [data-trecere]::view-transition { background: #0b1322 url("/imagini/trecerea/fund_dark.webp") 50% 50% / cover no-repeat; background-blend-mode: normal; }
+}
+ :root:not([data-style="2009"]) body::before { background: url("/imagini/desene/pagina_noapte.webp?v=128bb2bb72") 50% 50% / cover no-repeat; } 

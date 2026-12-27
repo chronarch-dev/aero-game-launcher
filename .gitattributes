@@ -5,3 +5,4 @@ tests/pe/expected.json -text
 tests/update/*.agupdate binary
 tests/update/expected.json -text
 *.ico binary
+site_nou/iesire/** -text
