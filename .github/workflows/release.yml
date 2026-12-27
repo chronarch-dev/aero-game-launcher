@@ -80,7 +80,7 @@ jobs:
           python tools/pe_check.py --arch ${{ matrix.arch }} "dist/${{ steps.info.outputs.installer }}_${{ matrix.arch }}.exe"
           if ($LASTEXITCODE -ne 0) { throw "installer failed the Windows 7 guard" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-${{ matrix.arch }}
           path: dist/*
@@ -137,7 +137,7 @@ jobs:
         run: python tools/virustotal_scan.py upload dist/*.exe dist/*.agupdate
 
       - name: Candidate artifacts (for the real-hardware test; downloading these does not touch the public counter)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: candidate-x64
           path: |
@@ -145,7 +145,7 @@ jobs:
             dist/*_x64.agupdate
             dist/SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: candidate-x86
           path: |
