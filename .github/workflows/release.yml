@@ -101,7 +101,7 @@ jobs:
       - id: info
         run: python tools/new_release.py info "changelog/${GITHUB_REF_NAME}.json" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: dist-*
           merge-multiple: true
