@@ -12,9 +12,9 @@ Downloads will come only from this repository's Releases page and from the proje
 
 | Windows | 32-bit | 64-bit |
 |---|---|---|
-| Windows 7 SP1 | Yes (tested in a virtual machine) | Yes |
+| Windows 7 SP1 | Yes (tested in a virtual machine) | Yes (tested) |
 | Windows 10, version 1507 to 22H2 | Yes (not tested yet) | Yes (not tested yet) |
-| Windows 11, version 21H2 or newer | No | Yes |
+| Windows 11, version 21H2 or newer | No | Yes (tested on 26H2) |
 
 Windows 7 needs Service Pack 1 (KB976932). Without it, the installer and the launcher stop with a message that says so.
 

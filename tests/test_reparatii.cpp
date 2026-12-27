@@ -78,7 +78,50 @@ void PuneProba(const std::wstring& exe) {
     Pune(exe, std::string(b.begin(), b.end()));
     AERO_CHECK(aero::pe::SondeazaFisier(exe).subsistem == IMAGE_SUBSYSTEM_WINDOWS_GUI);
 }
-// what it left, once it has ended; "<missing>" = nobody started it
+// The window with which a program of ours waits for a person, on this thread's desktop: "<title>: <text>"; "" = it has none. One without words (Windows puts a shadow under a message, a window
+// too) is said only when there is no other. `inchide`: the program is ended too
+std::string Agatat(const std::wstring& exe, bool inchide) {
+    struct Cautat {
+        const std::wstring& exe;
+        std::string spune;
+        DWORD pid = 0;
+    } c{exe, {}};
+    EnumWindows([](HWND w, LPARAM l) -> BOOL {
+        Cautat& x = *reinterpret_cast<Cautat*>(l);
+        DWORD pid = 0;
+        GetWindowThreadProcessId(w, &pid);
+        const HANDLE p = IsWindowVisible(w) ? OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid) : nullptr;
+        if (!p) return TRUE;
+        std::wstring cale(32768, L'\0');
+        DWORD n = static_cast<DWORD>(cale.size());
+        const bool alLui = QueryFullProcessImageNameW(p, 0, cale.data(), &n) && CompareStringOrdinal(cale.c_str(), static_cast<int>(n), x.exe.c_str(), -1, TRUE) == CSTR_EQUAL;
+        CloseHandle(p);
+        if (!alLui) return TRUE;
+        wchar_t titlu[256] = {}, text[1024] = {};
+        DWORD_PTR r = 0;
+        GetWindowTextW(w, titlu, 256);
+        if (const HWND t = GetDlgItem(w, 0xFFFF)) SendMessageTimeoutW(t, WM_GETTEXT, 1024, reinterpret_cast<LPARAM>(text), SMTO_ABORTIFHUNG, 1000, &r);  // where a message box has its words
+        const bool cuvinte = titlu[0] || text[0];
+        if (!cuvinte) GetClassNameW(w, titlu, 256);
+        if (cuvinte || x.spune.empty()) x.spune = (cuvinte ? "" : "a window without words, ") + aero::json::Utf8(titlu) + ": " + aero::json::Utf8(text), x.pid = pid;
+        return !cuvinte;
+    }, reinterpret_cast<LPARAM>(&c));
+    if (const HANDLE capat = inchide && c.pid ? OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE, FALSE, c.pid) : nullptr) {
+        TerminateProcess(capat, 9);
+        WaitForSingleObject(capat, 5000);
+        CloseHandle(capat);
+    }
+    return c.spune;
+}
+// It ends by itself in this time. If not, what it waits with is said; the one who started it ends it
+bool SeTermina(const LauncherPornit& l, const std::wstring& exe, DWORD ms) {
+    if (l && WaitForSingleObject(l.Proces(), ms) == WAIT_OBJECT_0) return true;
+    std::printf("  it has not ended; its window: %s\n", Agatat(exe, false).c_str());
+    return false;
+}
+
+// what it left, once it has ended; "<missing>" = nobody started it. One that still waits for a click by then fails here, by its window's name, and is ended: else it would keep its folder, and
+// every test after this one would fail for it
 std::string Linia(const std::wstring& exe) {
     const std::wstring f = exe + L".line";
     std::string s = Continut(f), e;
@@ -87,6 +130,11 @@ std::string Linia(const std::wstring& exe) {
         s = Continut(f);
     }
     for (int i = 0; i < 200 && aero::fs::EFolosit(exe); ++i) Sleep(50);
+    if (s == "<missing>" || aero::fs::EFolosit(exe)) {  // a program that runs does not hold its own file, so it is not seen by that alone
+        const std::string fereastra = Agatat(exe, true);
+        if (!fereastra.empty()) std::printf("  it waits for a click: %s\n", fereastra.c_str());
+        AERO_CHECK(fereastra.empty());
+    }
     aero::fs::StergeFisier(f, &e);
     return s;
 }
@@ -653,7 +701,7 @@ void TestLacat() {
             const Strain primul(aero::app::NumeMutex(date), 0);
             const LauncherPornit l(Pregateste(b.baza, exe, L"--portable --selftest --only os"));
             DWORD cod = 0;
-            AERO_CHECK(primul.Bun() && l && WaitForSingleObject(l.Proces(), 20000) == WAIT_OBJECT_0 && GetExitCodeProcess(l.Proces(), &cod) && cod == 2 &&
+            AERO_CHECK(primul.Bun() && SeTermina(l, exe, 20000) && GetExitCodeProcess(l.Proces(), &cod) && cod == 2 &&
                        !Exista(date + L"\\selftest.json"));
             // started as a person starts it, it waits for that one (15 s, and then it says that it is open). "Denied" is not "it has gone" either: it would start itself again and end, and
             // so would the next one, for ever
@@ -671,7 +719,7 @@ void TestLacat() {
         {
             const LauncherPornit l(Pregateste(b.baza, exe, L"--portable --selftest --only os"));
             DWORD cod = 0;
-            AERO_CHECK(l && WaitForSingleObject(l.Proces(), 20000) == WAIT_OBJECT_0 && GetExitCodeProcess(l.Proces(), &cod) && cod == 2 &&
+            AERO_CHECK(SeTermina(l, exe, 20000) && GetExitCodeProcess(l.Proces(), &cod) && cod == 2 &&
                        !Exista(date + L"\\selftest.json"));
         }
         // started as a person starts it: it says why, and the place of the launcher stays free for the one the updater starts at the end
@@ -1012,7 +1060,7 @@ void TestRaportulDeAzi() {
     const auto Ruleaza = [&](const std::wstring& argumente) {
         const LauncherPornit l(Pregateste(b.baza, exe, L"--portable --selftest --only exe --summary " + aero::update::Argument(rezumat) + L" --history " + argumente));
         DWORD cod = 99;
-        return l && WaitForSingleObject(l.Proces(), 60000) == WAIT_OBJECT_0 && GetExitCodeProcess(l.Proces(), &cod) ? static_cast<int>(cod) : -1;
+        return SeTermina(l, exe, 60000) && GetExitCodeProcess(l.Proces(), &cod) ? static_cast<int>(cod) : -1;
     };
     // it cannot begin: a folder of the history with a name that is too long
     Pune(raport, "{\"ok\": true}");
@@ -1042,7 +1090,7 @@ void TestListaCeruta() {
         Pune(lista, ceruta);
         const LauncherPornit l(Pregateste(b.baza, exe, L"--portable --selftest --only os --games --expect " + aero::update::Argument(lista) + L" --summary " + aero::update::Argument(rezumat)));
         DWORD cod = 99;
-        const bool gata = l && WaitForSingleObject(l.Proces(), 60000) == WAIT_OBJECT_0 && GetExitCodeProcess(l.Proces(), &cod);
+        const bool gata = SeTermina(l, exe, 60000) && GetExitCodeProcess(l.Proces(), &cod);
         if (cod != 1) std::printf("  the list %s: exit code %lu\n", ceruta.c_str(), cod);
         AERO_CHECK(gata && cod == 1);
         return Continut(rezumat);
@@ -1114,9 +1162,12 @@ void TestVeciniiDllurilor() {
 void TestDllPlantat() {
     Banc b;
     const std::wstring exe = b.baza + L"\\planted\\held.exe";
-    // the guard as this Windows has it, and its fallback alone, as on a Windows 7 without KB2533623
+    // the guard as this Windows has it, and its fallback alone, as on a Windows 7 without KB2533623. On a Windows that our programs refuse (a build server's), what follows the guard in that first
+    // call is a message for a person (TestMesajulRefuzului): there the guard is tried by itself, and that way is tried everywhere
+    const bool refuzat = aero::os::Verifica().stare != aero::os::Stare::Oficial;
     const std::pair<const char*, std::wstring> paze[] = {
-        {"not guarded", L""}, {"guarded", L" --guarded"}, {"the function is missing", L" --fallback"}, {"the function refuses", L" --refused"},
+        {"not guarded", L""}, {"guarded", refuzat ? L" --guard-alone" : L" --guarded"}, {"guarded, on a Windows that is refused", L" --guard-alone"},
+        {"the function is missing", L" --fallback"}, {"the function refuses", L" --refused"},
         {"the function says yes, and it is not enough", L" --not-enough"}};  // the second guard does its part whatever the first one answers (Dll.h)
     for (const auto& [cum, paza] : paze) {
         b.DeLaZero();
@@ -1154,6 +1205,33 @@ void TestDllPlantat() {
         if (intai || !paza.empty()) AERO_CHECK(aici.empty());
         else if (aici.empty()) Sarite(1, "this Windows took none of its own DLLs from next to the exe: that the guard keeps them away could not be seen");
     }
+}
+
+// The message of our programs on a Windows that they refuse: here that of a Windows Server, on a real one its own. It waits for a person, and no test may wait with it: it is found by its window,
+// with its words, and ended. On a desktop of its own, so nobody sees it; where none can be made, on this one
+void TestMesajulRefuzului() {
+    Banc b;
+    const std::wstring exe = b.baza + L"\\asks\\held.exe";
+    PuneProba(exe);
+    PornireLauncher p = Pregateste(b.baza, exe, L"--asks");
+    p.birou = L"aero_tests_" + std::to_wstring(GetCurrentProcessId());
+    const HDESK birou = CreateDesktopW(p.birou.c_str(), nullptr, nullptr, 0, GENERIC_ALL, nullptr);
+    if (!birou) p.birou.clear();
+    {
+        const LauncherPornit l(p);
+        std::string spune, inca;
+        bool acolo = false, dupa = true;
+        std::thread([&] {
+            acolo = !birou || SetThreadDesktop(birou);
+            for (int i = 0; acolo && i < 200 && spune.find("Windows Server") == std::string::npos; ++i, Sleep(50)) spune = Agatat(exe, false);  // its words come a moment after it
+            inca = Agatat(exe, true);
+            dupa = !Agatat(exe, false).empty();
+        }).join();
+        const bool bun = spune.rfind("Aero Game Launcher: ", 0) == 0 && spune.find("Windows Server") != std::string::npos && inca == spune && !dupa;
+        if (!bun) std::printf("  the message on a Windows that is refused: \"%s\", then \"%s\"\n", spune.c_str(), inca.c_str());
+        AERO_CHECK(l && acolo && bun && WaitForSingleObject(l.Proces(), 5000) == WAIT_OBJECT_0);
+    }
+    if (birou) CloseDesktop(birou);
 }
 
 // The program of a 16-bit or an MS-DOS game, on a 64-bit Windows: refused, and the reason is one that a person can read
@@ -1589,6 +1667,12 @@ bool LasaLinia() {
         aero::launcher::PornesteDinNou(exe, {L"--stay"}, nullptr);
         return true;
     }
+    if (linie.find(L"--asks") != std::wstring::npos) {  // TestMesajulRefuzului
+        (void)aero::os::VerificaLaPornire();            // on a Windows that our programs refuse, their own message: it does not come back from it
+        const aero::os::Decizie server = aero::os::Decide({10, 0, 20348, 3});
+        MessageBoxW(nullptr, aero::os::MesajBlocat(server, LANG_ENGLISH).c_str(), L"Aero Game Launcher", aero::os::StilMesajBlocat(LANG_ENGLISH));
+        return true;
+    }
     const bool plantate = linie.find(L"--planted-dlls") != std::wstring::npos;
     const bool fereastra = linie.find(L"--window") != std::wstring::npos;
     bool drumBun = true;
@@ -1601,8 +1685,9 @@ bool LasaLinia() {
         else if (linie.find(L"--not-enough") != std::wstring::npos) {
             aero::DoarDllurileSistemului([](DWORD) -> BOOL { return TRUE; });
             functia = true;
-        } else if (linie.find(L"--guarded") != std::wstring::npos) {
-            (void)aero::os::VerificaLaPornire();  // as the launcher, the updater and the installer start
+        } else if (const bool singura = linie.find(L"--guard-alone") != std::wstring::npos; singura || linie.find(L"--guarded") != std::wstring::npos) {
+            if (singura) aero::DoarDllurileSistemului();
+            else (void)aero::os::VerificaLaPornire();  // as the launcher, the updater and the installer start
             // there on Windows 8 and newer, and on a Windows 7 with KB2533623
             functia = GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "SetDefaultDllDirectories") != nullptr;
         } else dinainte = false;
@@ -1658,6 +1743,7 @@ void TestReparatii() {
     TestWindowsCerut();
     TestVeciniiDllurilor();
     TestDllPlantat();
+    TestMesajulRefuzului();
     TestImporturiTrimise();
     TestProgramVechi();
     TestInMers();

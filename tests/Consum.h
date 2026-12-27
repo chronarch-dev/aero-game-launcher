@@ -26,4 +26,20 @@ int Consuma(const Consum& c);
 // From now on nobody else may open this process, as some protected programs do. false = Windows did not allow it
 bool SeInchide();
 
+// One of this process' rights is off for as long as this lives, and for the programs it starts meanwhile; then it is as it was. Whoever has the debug right on may open every program, a closed
+// one too: the tools of a build server have it on, and so does what they start. A person's launcher does not
+inline constexpr const wchar_t* kDreptDepanare = L"SeDebugPrivilege";
+class FaraDrept {
+public:
+    explicit FaraDrept(const wchar_t* drept);
+    ~FaraDrept();
+    FaraDrept(const FaraDrept&) = delete;
+    FaraDrept& operator=(const FaraDrept&) = delete;
+
+private:
+    const wchar_t* drept_;
+    bool era_;
+};
+bool AreDrept(const wchar_t* drept);  // it is on now
+
 }  // namespace aero::test

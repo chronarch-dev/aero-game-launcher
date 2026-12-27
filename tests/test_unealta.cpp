@@ -14,6 +14,7 @@
 #include <thread>
 #include <vector>
 
+#include "Consum.h"
 #include "FalsLauncher.h"
 #include "LucruPlaca.h"
 #include "PornireLauncher.h"
@@ -100,6 +101,7 @@ ProbaUnealta Proba(const std::wstring& nume, const std::string& minciuni = {}, s
     p.proba.clipaMs = 200;
     p.proba.situatie = Liber;
     p.proba.inTimpul = Linistit;
+    p.proba.pc.marime = [] { return kFullHd; };  // the smallest screen that a level fits on, whatever this PC has: a build server's is smaller
     // the false launcher uses the card only when it is told to: else Windows never says anything about it, and every start would wait for that in vain
     if (minciuni.find("draws") == std::string::npos) p.proba.primulRaspunsMs = 0;
     return p;
@@ -837,6 +839,11 @@ void TestUnealta() {
     p.proba.faraJob = true;
     Pune(p, [](const RaspunsUnealta& r) { AERO_CHECK(r.cod == 1 && Spune(r.json, "levels.0.failed") == "[run_use_uncounted_child]" && Spune(r.json, "children") == "not_counted"); });
 
+    // a build server's screen: it is said, and nothing is started. The screen of the PC that runs the tests is asked by none of them, or this one would measure here
+    p = Proba(L"ecran_de_server", {}, Doar(L"start"));
+    p.proba.pc.marime = [] { return Marime{1024, 768, false, 100}; };
+    Pune(p, [](const RaspunsUnealta& r) { AERO_CHECK(r.cod == 1 && Spune(r.json, "ok") == "false" && Spune(r.json, "levels.0.skipped") == "small_screen" && Spune(r.json, "engine.why") == "not_measured"); });
+
     // the exe is another one at the end than at the start
     static std::atomic<int> lookuri{0};
     p = Proba(L"alt_exe", {}, Doar(L"start"));
@@ -943,9 +950,12 @@ void TestUnealta() {
 
     // all at once: each has its own folder and its own programs, and most of the time they only wait
     fs::Reseteaza();
-    std::vector<std::thread> fire;
-    for (Caz& c : cazuri) fire.emplace_back([&c] { c.r = IncearcaUnealta(c.p); });
-    for (std::thread& f : fire) f.join();
+    {
+        const FaraDrept fara(kDreptDepanare);  // one of them closes itself
+        std::vector<std::thread> fire;
+        for (Caz& c : cazuri) fire.emplace_back([&c] { c.r = IncearcaUnealta(c.p); });
+        for (std::thread& f : fire) f.join();
+    }
     for (const Caz& c : cazuri) {
         const int picate = Picate();
         c.verifica(c.r);

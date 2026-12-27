@@ -114,9 +114,24 @@ void TestUrmarirea(const Gol& gol) {
     AERO_CHECK(std::fabs(Mb(m.Varf().value_or(0)) - gol.varful - 50) <= 5);
 }
 
+// What the closed programs below need: a right that is on goes off, and comes back. Tried with one that every program has on, to go through folders; the debug one is on only for what a build
+// server's tools start
+void TestDreptul() {
+    constexpr const wchar_t* kTreceri = L"SeChangeNotifyPrivilege";
+    const bool depanare = AreDrept(kDreptDepanare);
+    std::printf("info: the debug right: %s\n", depanare ? "on" : "off");
+    AERO_CHECK(AreDrept(kTreceri) && !AreDrept(L"no such right"));
+    {
+        const FaraDrept una(kTreceri), alta(kDreptDepanare);
+        AERO_CHECK(!AreDrept(kTreceri) && !AreDrept(kDreptDepanare));
+    }
+    AERO_CHECK(AreDrept(kTreceri) && AreDrept(kDreptDepanare) == depanare);
+}
+
 // A program that does not let itself be read, alone or as the child of one that does; more programs than the first list has room for (16); one that has ended
 // while the others run. A sum without one of them is never given
 void TestNecitite(const Gol& gol) {
+    const FaraDrept fara(kDreptDepanare);
     {
         const ConsumMasurat singur({100, 0, 4, 0, 0, false, true}), copil({100, 0, 4, 0, 0, true, true}), deschis({100, 0, 4, 0, 0, true});
         Sleep(1500);
@@ -190,6 +205,7 @@ void TestConsum() {
     TestLinia();
     const Gol gol = TestCifreleStiute();
     TestUrmarirea(gol);
+    TestDreptul();
     TestNecitite(gol);
     TestInAltJob(gol);
 }

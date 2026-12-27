@@ -89,6 +89,18 @@ void Lucreaza(double tinta, double pana, double tactePeSecunda) {
     }
 }
 
+// a right this process already has, turned on or off
+bool PuneDrept(const wchar_t* drept, bool pornit) {
+    HANDLE jeton = nullptr;
+    TOKEN_PRIVILEGES p{};
+    p.PrivilegeCount = 1;
+    p.Privileges[0].Attributes = pornit ? SE_PRIVILEGE_ENABLED : 0;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES, &jeton)) return false;
+    const bool pus = LookupPrivilegeValueW(nullptr, drept, &p.Privileges[0].Luid) && AdjustTokenPrivileges(jeton, FALSE, &p, 0, nullptr, nullptr) && GetLastError() == ERROR_SUCCESS;
+    CloseHandle(jeton);
+    return pus;
+}
+
 bool Scrie(unsigned ori) {
     if (ori == 0) return true;
     wchar_t eu[MAX_PATH] = {};
@@ -139,6 +151,23 @@ bool SeInchide() {
     SECURITY_DESCRIPTOR sd{};
     return InitializeAcl(&nimeni, sizeof nimeni, ACL_REVISION) && InitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION) &&
            SetSecurityDescriptorDacl(&sd, TRUE, &nimeni, FALSE) && SetKernelObjectSecurity(GetCurrentProcess(), DACL_SECURITY_INFORMATION, &sd);
+}
+
+bool AreDrept(const wchar_t* drept) {
+    HANDLE jeton = nullptr;
+    PRIVILEGE_SET p{};
+    p.PrivilegeCount = 1;
+    BOOL are = FALSE;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &jeton)) return false;
+    const bool stiut = LookupPrivilegeValueW(nullptr, drept, &p.Privilege[0].Luid) && PrivilegeCheck(jeton, &p, &are);
+    CloseHandle(jeton);
+    return stiut && are;
+}
+FaraDrept::FaraDrept(const wchar_t* drept) : drept_(drept), era_(AreDrept(drept)) {
+    if (era_) PuneDrept(drept_, false);
+}
+FaraDrept::~FaraDrept() {
+    if (era_) PuneDrept(drept_, true);
 }
 
 int Consuma(const Consum& c) {
