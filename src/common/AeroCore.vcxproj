@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AeroCore: the shared core (Windows check, JSON, ZIP, SHA-256, Ed25519, update packages, PE probe, files, registry, texts,
+     the draw list / atlas / software rasterizer / PNG of the graphics engine).
+     Static library linked into every program, so the same code decides everywhere. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="UpdateTest|Win32"><Configuration>UpdateTest</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="UpdateTest|x64"><Configuration>UpdateTest</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{3D8A5F1E-7B42-4C19-9E6A-0F2B8C4D1A73}</ProjectGuid>
+    <RootNamespace>AeroCore</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\msbuild\Aero.props" />
+  <PropertyGroup>
+    <OutDir>$(AeroOut)lib\</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="*.cpp" />
+    <ClCompile Include="..\update\*.cpp" />
+    <ClCompile Include="..\gfx\*.cpp" />
+    <ClCompile Include="..\app\*.cpp" />
+    <ClCompile Include="..\ui\*.cpp" />
+    <ClInclude Include="*.h" />
+    <ClInclude Include="..\update\*.h" />
+    <ClInclude Include="..\gfx\*.h" />
+    <ClInclude Include="..\app\*.h" />
+    <ClInclude Include="..\ui\*.h" />
+  </ItemGroup>
+  <!-- the Direct3D 11 engine's shaders, compiled at build time for every feature level (9_1 and up) into headers in $(IntDir) -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <FxCompile>
+      <ShaderModel>4.0_level_9_1</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <HeaderFileOutput>$(IntDir)%(Filename).h</HeaderFileOutput>
+      <VariableName>g_%(Filename)</VariableName>
+      <ObjectFileOutput>$(IntDir)%(Filename).cso</ObjectFileOutput>
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <FxCompile Include="..\gfx\VarfVS.hlsl"><ShaderType>Vertex</ShaderType></FxCompile>
+    <FxCompile Include="..\gfx\PixelPS.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+  </ItemGroup>
+  <!-- Monocypher 4.0.3 (CC0 / BSD-2-Clause), pinned in deps.json: only Ed25519 signature checks are used -->
+  <ItemGroup>
+    <ClCompile Include="..\..\third_party\monocypher\src\monocypher.c" />
+    <ClCompile Include="..\..\third_party\monocypher\src\optional\monocypher-ed25519.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\..\msbuild\Aero.targets" />
+</Project>

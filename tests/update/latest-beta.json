@@ -1,0 +1,53 @@
+{
+ "channel": "beta",
+ "label": "V1.0 Build 5 (SAMPLE) Beta update",
+ "version": "V1.0",
+ "build": 5,
+ "rev": 0,
+ "name": "SAMPLE",
+ "type": "beta",
+ "tag": "v1.0-build5",
+ "date": "2026-12-26",
+ "files": {
+  "x64": {
+   "exe": {
+    "name": "AeroGame_V1.0_Build5_SAMPLE_Beta_x64.exe",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "size": 1000,
+    "url": "https://github.com/chronarch-dev/aero-game-launcher/releases/download/v1.0-build5/AeroGame_V1.0_Build5_SAMPLE_Beta_x64.exe"
+   },
+   "agupdate": {
+    "name": "AeroGameLauncher_V1.0_Build5_SAMPLE_Beta_x64.agupdate",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "size": 1002,
+    "url": "https://github.com/chronarch-dev/aero-game-launcher/releases/download/v1.0-build5/AeroGameLauncher_V1.0_Build5_SAMPLE_Beta_x64.agupdate"
+   }
+  },
+  "x86": {
+   "exe": {
+    "name": "AeroGame_V1.0_Build5_SAMPLE_Beta_x86.exe",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "size": 1001,
+    "url": "https://github.com/chronarch-dev/aero-game-launcher/releases/download/v1.0-build5/AeroGame_V1.0_Build5_SAMPLE_Beta_x86.exe"
+   },
+   "agupdate": {
+    "name": "AeroGameLauncher_V1.0_Build5_SAMPLE_Beta_x86.agupdate",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "size": 1003,
+    "url": "https://github.com/chronarch-dev/aero-game-launcher/releases/download/v1.0-build5/AeroGameLauncher_V1.0_Build5_SAMPLE_Beta_x86.agupdate"
+   }
+  }
+ },
+ "aeropack": 0,
+ "aeropack_preview": 0,
+ "note": "",
+ "changelog": [
+  {
+   "title": "New",
+   "lines": [
+    "A sample for the tests, never published."
+   ]
+  }
+ ],
+ "changelog_url": "https://github.com/chronarch-dev/aero-game-launcher/releases/tag/v1.0-build5"
+}

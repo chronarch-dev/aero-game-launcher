@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Build information, generated once per platform and configuration by AeroCore (the other projects only read it):
+  out\obj\<Platform>\<Configuration>\AeroCore\gen\AeroBuildInfo.h
+  - the label (from /p:AeroLabel, default in Aero.props) and the version numbers read from it;
+  - the update channel (from /p:AeroChannel), which must fit the label;
+  - the commit (git rev-parse) and its time; "local" when git is not available.
+  The file is rewritten only when something changed, so an unchanged tree builds byte for byte the same files (/Brepro).
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="AeroBuildInfo" BeforeTargets="ClCompile;ResourceCompile" Condition="'$(MSBuildProjectName)' == 'AeroCore'">
+    <PropertyGroup>
+      <_AeroLabelRx>^V(\d{1,3})\.(\d{1,3}) Build (\d{1,5})(?:\.(\d{1,3}))? \(([A-Z][A-Z0-9_]*)\)( [A-Za-z0-9 .\-]+)?$</_AeroLabelRx>
+      <_AeroLabelOk>$([System.Text.RegularExpressions.Regex]::IsMatch('$(AeroLabel)', '$(_AeroLabelRx)'))</_AeroLabelOk>
+    </PropertyGroup>
+    <Error Condition="'$(_AeroLabelOk)' != 'True'"
+           Text="AeroLabel '$(AeroLabel)' must look like 'V1.0 Build 35.1 (DANUBIUS) Security update' (ASCII only)." />
+    <PropertyGroup>
+      <_AeroMajor>$([System.Text.RegularExpressions.Regex]::Replace('$(AeroLabel)', '$(_AeroLabelRx)', '$1'))</_AeroMajor>
+      <_AeroMinor>$([System.Text.RegularExpressions.Regex]::Replace('$(AeroLabel)', '$(_AeroLabelRx)', '$2'))</_AeroMinor>
+      <_AeroBuild>$([System.Text.RegularExpressions.Regex]::Replace('$(AeroLabel)', '$(_AeroLabelRx)', '$3'))</_AeroBuild>
+      <_AeroRev>$([System.Text.RegularExpressions.Regex]::Replace('$(AeroLabel)', '$(_AeroLabelRx)', '$4'))</_AeroRev>
+      <_AeroRev Condition="'$(_AeroRev)' == ''">0</_AeroRev>
+    </PropertyGroup>
+    <!-- update/AgUpdate.h kBuildMaxim: a part of the exe's version is 16 bits (the label's regex keeps the revision under 1000) -->
+    <Error Condition="$(_AeroBuild) &gt; 65535" Text="AeroLabel '$(AeroLabel)': the build number is at most 65535." />
+    <PropertyGroup>
+      <!-- the channel must be the label's: "Beta" / "Beta update" / "Pre-release" -> beta, "Alpha" / "Alpha update" -> alpha,
+           "AeroPack k Preview" -> beta or alpha (the label does not say which), anything else -> stable.
+           The rule is tools/changelog_registry.py's; tests/tools/test_channels.py compares these patterns with it -->
+      <_AeroChBeta>$([System.Text.RegularExpressions.Regex]::IsMatch('$(AeroLabel)', '( Beta| Beta update| Pre-release)$'))</_AeroChBeta>
+      <_AeroChAlpha>$([System.Text.RegularExpressions.Regex]::IsMatch('$(AeroLabel)', '( Alpha| Alpha update)$'))</_AeroChAlpha>
+      <_AeroChPreview>$([System.Text.RegularExpressions.Regex]::IsMatch('$(AeroLabel)', ' AeroPack \d+ Preview$'))</_AeroChPreview>
+      <_AeroChannelOk>False</_AeroChannelOk>
+      <_AeroChannelOk Condition="'$(_AeroChBeta)' == 'True' and '$(AeroChannel)' == 'beta'">True</_AeroChannelOk>
+      <_AeroChannelOk Condition="'$(_AeroChAlpha)' == 'True' and '$(AeroChannel)' == 'alpha'">True</_AeroChannelOk>
+      <_AeroChannelOk Condition="'$(_AeroChPreview)' == 'True' and ('$(AeroChannel)' == 'beta' or '$(AeroChannel)' == 'alpha')">True</_AeroChannelOk>
+      <!-- a test version whose label ends in another way ("Beta 2", "beta") fits no channel: it would go out to everybody on stable -->
+      <_AeroChAltfel>$([System.Text.RegularExpressions.Regex]::IsMatch('$(AeroLabel)', '(?i)\).*(alpha|beta|preview|pre-?release)'))</_AeroChAltfel>
+      <_AeroChannelOk Condition="'$(_AeroChAltfel)' != 'True' and '$(AeroChannel)' == 'stable'">True</_AeroChannelOk>
+    </PropertyGroup>
+    <Error Condition="'$(_AeroChannelOk)' != 'True'"
+           Text="AeroChannel '$(AeroChannel)' does not fit the label '$(AeroLabel)' (stable / beta / alpha, as in changelog/&lt;tag&gt;.json)." />
+
+    <!-- stderr to nul: ConsoleToMSBuild would catch git's "fatal: ..." too (with quotes in it); without a commit the result is "local" -->
+    <Exec Command="&quot;$(AeroGit)&quot; rev-parse --verify -q --short=7 HEAD 2&gt;nul" WorkingDirectory="$(AeroRoot)" ConsoleToMSBuild="true"
+          IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low" ContinueOnError="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_AeroCommit" />
+    </Exec>
+    <!-- Exec runs a batch file: %% is one % for git -->
+    <Exec Command="&quot;$(AeroGit)&quot; log -1 --format=%25%25ct 2&gt;nul" WorkingDirectory="$(AeroRoot)" ConsoleToMSBuild="true"
+          IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low" ContinueOnError="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_AeroCommitTime" />
+    </Exec>
+    <!-- checked in two steps: a property function with quotes inside a quoted condition does not parse (MSB4092) -->
+    <PropertyGroup>
+      <_AeroCommitOk>$([System.Text.RegularExpressions.Regex]::IsMatch('$(_AeroCommit)', '^[0-9a-f]{7}$'))</_AeroCommitOk>
+      <_AeroCommitTimeOk>$([System.Text.RegularExpressions.Regex]::IsMatch('$(_AeroCommitTime)', '^[0-9]{9,11}$'))</_AeroCommitTimeOk>
+    </PropertyGroup>
+    <PropertyGroup>
+      <_AeroCommit Condition="'$(_AeroCommitOk)' != 'True'">local</_AeroCommit>
+      <_AeroCommitTime Condition="'$(_AeroCommitTimeOk)' != 'True'">0</_AeroCommitTime>
+      <_AeroGenFile>$(IntDir)gen\AeroBuildInfo.h</_AeroGenFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <_AeroGenLine Include="// Generated by msbuild\Aero.targets from the label and git. Do not edit." />
+      <_AeroGenLine Include="#pragma once" />
+      <_AeroGenLine Include="#define AERO_LABEL_A &quot;$(AeroLabel)&quot;" />
+      <_AeroGenLine Include="#define AERO_LABEL L&quot;$(AeroLabel)&quot;" />
+      <_AeroGenLine Include="#define AERO_CHANNEL_A &quot;$(AeroChannel)&quot;" />
+      <_AeroGenLine Include="#define AERO_VER_MAJOR $(_AeroMajor)" />
+      <_AeroGenLine Include="#define AERO_VER_MINOR $(_AeroMinor)" />
+      <_AeroGenLine Include="#define AERO_VER_BUILD $(_AeroBuild)" />
+      <_AeroGenLine Include="#define AERO_VER_REV $(_AeroRev)" />
+      <_AeroGenLine Include="#define AERO_VER_STR_A &quot;$(_AeroMajor).$(_AeroMinor).$(_AeroBuild).$(_AeroRev)&quot;" />
+      <_AeroGenLine Include="#define AERO_COMMIT L&quot;$(_AeroCommit)&quot;" />
+      <_AeroGenLine Include="#define AERO_COMMIT_TIME $(_AeroCommitTime)LL" />
+    </ItemGroup>
+    <MakeDir Directories="$(IntDir)gen" />
+    <WriteLinesToFile File="$(_AeroGenFile)" Lines="@(_AeroGenLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Message Importance="normal" Text="Aero build info: $(AeroLabel) · $(AeroChannel) · $(_AeroMajor).$(_AeroMinor).$(_AeroBuild).$(_AeroRev) · commit $(_AeroCommit)" />
+  </Target>
+</Project>

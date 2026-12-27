@@ -1,0 +1,10 @@
+// Aero Game Launcher - resources of AeroUpdater.exe (the manifest is added by the linker: msbuild\aero.manifest).
+#include <windows.h>
+#include "../../setup/resource.h"
+
+#define AERO_RC_DESCRIPTION "Aero Game Launcher Updater"
+#define AERO_RC_FILENAME "AeroUpdater.exe"
+#include "common/version.rc2"
+
+// the installer's windows: the updater shows the small one while it works
+#include "../../setup/ferestre.rc2"

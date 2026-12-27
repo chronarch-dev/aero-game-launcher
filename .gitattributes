@@ -1,0 +1,7 @@
+# Test samples are compared byte for byte with what the reference tools make (tests/pe/make_corpus.py --check,
+# tests/update/make_packages.py --check, AeroTests): git must never change their line endings, on any checkout.
+tests/pe/*.bin binary
+tests/pe/expected.json -text
+tests/update/*.agupdate binary
+tests/update/expected.json -text
+*.ico binary

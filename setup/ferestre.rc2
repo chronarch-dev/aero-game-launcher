@@ -1,0 +1,27 @@
+// Aero Game Launcher - the installer's windows (setup.rc; AeroTests has them too, to check them). Every text is set at run time, in
+// the Windows language (common/I18nTexte.inc): the templates hold none.
+
+// the question: Install or Portable
+IDD_SETUP DIALOGEX 0, 0, 320, 142
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION ""
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_TITLU, 10, 8, 300, 16
+    AUTORADIOBUTTON "", IDC_INSTALEAZA, 10, 30, 300, 10, WS_GROUP | WS_TABSTOP
+    // a text begins a new group unless it is told not to: then each choice would be alone in its own, and both could be chosen
+    LTEXT           "", IDC_INSTALEAZA_INDICIU, 22, 42, 288, 26, SS_NOPREFIX | NOT WS_GROUP
+    AUTORADIOBUTTON "", IDC_PORTABIL, 10, 72, 300, 10
+    LTEXT           "", IDC_PORTABIL_INDICIU, 22, 84, 288, 26, NOT WS_GROUP
+    DEFPUSHBUTTON   "", IDOK, 192, 120, 60, 14, WS_GROUP | WS_TABSTOP
+    PUSHBUTTON      "", IDCANCEL, 256, 120, 60, 14, WS_TABSTOP
+END
+
+// shown while the files are written: one line, no buttons and no X (the work is not stopped half way)
+IDD_LUCREAZA DIALOGEX 0, 0, 240, 46
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION
+CAPTION ""
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_LUCREAZA, 10, 13, 220, 20
+END

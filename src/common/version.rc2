@@ -1,0 +1,41 @@
+// Aero Game Launcher - the icon and the version resource shared by every .exe (launcher, updater, setup).
+// Before including it, the .rc defines AERO_RC_DESCRIPTION and AERO_RC_FILENAME (ASCII strings).
+// The numbers and the label come from AeroBuildInfo.h (msbuild\Aero.targets), so Explorer shows the same label as the launcher.
+#include <winver.h>
+#include "AeroBuildInfo.h"
+
+// number 1 = iconita::kResursa (common/Iconita.h); drawn by tools/make_icon.py
+1 ICON "common/aero.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION AERO_VER_MAJOR,AERO_VER_MINOR,AERO_VER_BUILD,AERO_VER_REV
+ PRODUCTVERSION AERO_VER_MAJOR,AERO_VER_MINOR,AERO_VER_BUILD,AERO_VER_REV
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+ FILEFLAGS VS_FF_DEBUG
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Aero Game Launcher (open source)"
+            VALUE "FileDescription", AERO_RC_DESCRIPTION
+            VALUE "FileVersion", AERO_VER_STR_A
+            VALUE "InternalName", AERO_RC_FILENAME
+            VALUE "LegalCopyright", "GPL-3.0"
+            VALUE "OriginalFilename", AERO_RC_FILENAME
+            VALUE "ProductName", "Aero Game Launcher"
+            VALUE "ProductVersion", AERO_LABEL_A
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

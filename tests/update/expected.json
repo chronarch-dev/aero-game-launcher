@@ -1,0 +1,395 @@
+{
+ "comment": "written by tests/update/make_packages.py with tools/agupdate.py; do not edit",
+ "files": {
+  "alt_produs.agupdate": {
+   "launcher": "not_ours",
+   "python": [
+    "wrong product"
+   ]
+  },
+  "cale_nesigura.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "unexpected or unsafe entry: files/../evil.dll",
+    "files not in manifest: ['files/../evil.dll']"
+   ]
+  },
+  "changelog_lipsa.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "missing changelog"
+   ]
+  },
+  "changelog_modificat.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "changelog hash/size mismatch"
+   ]
+  },
+  "changelog_nesemnat.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "changelog not signed"
+   ]
+  },
+  "fara_changelog.agupdate": {
+   "has_changelog": false,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 6,
+    "channel": "stable",
+    "files": [
+     {
+      "path": "app/AeroGame.exe",
+      "sha256": "1bb1e4cb9f8cfea354000305d91e14dc15a8a7d074fd728476aa80d1fb44e563",
+      "size": 32
+     },
+     {
+      "path": "app/AeroUpdater.exe",
+      "sha256": "f0be880373dc9166cc9c4988201a6a0efde70eb40b1f5a063b338d53c930b779",
+      "size": 31
+     },
+     {
+      "path": "app/lang/ro.json",
+      "sha256": "662a99c8d52b0dde45e659c3bde88d09f4d9f4a7ecebf06e237ea6e141b63646",
+      "size": 31
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "fara_lang.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 9,
+    "changelog": {
+     "sha256": "0e9b6513bab78e99106e1eaa0188145ca1c3dd896030c56e125f17fe33dfdf5a",
+     "size": 187
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "app/AeroGame.exe",
+      "sha256": "1bb1e4cb9f8cfea354000305d91e14dc15a8a7d074fd728476aa80d1fb44e563",
+      "size": 32
+     },
+     {
+      "path": "app/AeroUpdater.exe",
+      "sha256": "f0be880373dc9166cc9c4988201a6a0efde70eb40b1f5a063b338d53c930b779",
+      "size": 31
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "fara_semnatura.agupdate": {
+   "launcher": "not_ours",
+   "python": [
+    "manifest or signature missing"
+   ]
+  },
+  "fisier_in_plus.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "files not in manifest: ['files/app/extra.dll']"
+   ]
+  },
+  "fisier_lipsa.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "missing file: app/AeroUpdater.exe"
+   ]
+  },
+  "fisier_modificat.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "hash/size mismatch: app/AeroUpdater.exe"
+   ]
+  },
+  "intrare_necunoscuta.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "unexpected or unsafe entry: readme.txt"
+   ]
+  },
+  "manifest_modificat.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "SIGNATURE INVALID"
+   ]
+  },
+  "min_build_3.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 7,
+    "changelog": {
+     "sha256": "0e9b6513bab78e99106e1eaa0188145ca1c3dd896030c56e125f17fe33dfdf5a",
+     "size": 187
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "app/AeroGame.exe",
+      "sha256": "1bb1e4cb9f8cfea354000305d91e14dc15a8a7d074fd728476aa80d1fb44e563",
+      "size": 32
+     },
+     {
+      "path": "app/AeroUpdater.exe",
+      "sha256": "f0be880373dc9166cc9c4988201a6a0efde70eb40b1f5a063b338d53c930b779",
+      "size": 31
+     },
+     {
+      "path": "app/lang/ro.json",
+      "sha256": "662a99c8d52b0dde45e659c3bde88d09f4d9f4a7ecebf06e237ea6e141b63646",
+      "size": 31
+     }
+    ],
+    "format": 1,
+    "min_build": 3,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 1,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "nu_e_zip.agupdate": {
+   "launcher": "not_ours",
+   "python": [
+    "not a valid package: File is not a zip file"
+   ]
+  },
+  "ok_x64.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 5,
+    "changelog": {
+     "sha256": "0e9b6513bab78e99106e1eaa0188145ca1c3dd896030c56e125f17fe33dfdf5a",
+     "size": 187
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "app/AeroGame.exe",
+      "sha256": "1bb1e4cb9f8cfea354000305d91e14dc15a8a7d074fd728476aa80d1fb44e563",
+      "size": 32
+     },
+     {
+      "path": "app/AeroUpdater.exe",
+      "sha256": "f0be880373dc9166cc9c4988201a6a0efde70eb40b1f5a063b338d53c930b779",
+      "size": 31
+     },
+     {
+      "path": "app/lang/ro.json",
+      "sha256": "662a99c8d52b0dde45e659c3bde88d09f4d9f4a7ecebf06e237ea6e141b63646",
+      "size": 31
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "ok_x86.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x86",
+    "build": 5,
+    "changelog": {
+     "sha256": "0e9b6513bab78e99106e1eaa0188145ca1c3dd896030c56e125f17fe33dfdf5a",
+     "size": 187
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "app/AeroGame.exe",
+      "sha256": "1bb1e4cb9f8cfea354000305d91e14dc15a8a7d074fd728476aa80d1fb44e563",
+      "size": 32
+     },
+     {
+      "path": "app/AeroUpdater.exe",
+      "sha256": "f0be880373dc9166cc9c4988201a6a0efde70eb40b1f5a063b338d53c930b779",
+      "size": 31
+     },
+     {
+      "path": "app/lang/ro.json",
+      "sha256": "662a99c8d52b0dde45e659c3bde88d09f4d9f4a7ecebf06e237ea6e141b63646",
+      "size": 31
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "semnatura_stricata.agupdate": {
+   "launcher": "damaged",
+   "python": [
+    "SIGNATURE INVALID"
+   ]
+  },
+  "state_a.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 11,
+    "changelog": {
+     "sha256": "f75f82114ba54f18c434d278bbd1e1e548a74c7d5df243fb306854ff5a71b194",
+     "size": 188
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "AeroGame.exe",
+      "sha256": "b6ed78137dd44b382847a2eca96be8cfa5c6d5ea16da10875c653cd5d88678e1",
+      "size": 2
+     },
+     {
+      "path": "AeroUpdater.exe",
+      "sha256": "c965835a9a7187cd4dcd14805363f60cee6da56a4cadd5d74f07f47b40bbd40f",
+      "size": 2
+     },
+     {
+      "path": "app/comun.dll",
+      "sha256": "8437c2b7a2e408bf886a5ec5622e95a66774be8108f82694e4c8af5ed7ce6e75",
+      "size": 2
+     },
+     {
+      "path": "app/doar_in_A.dll",
+      "sha256": "3a90fff2ef7eaab3b484c47845e2cd3fc3a1419bb6ed3501ab90d3aa6dde9e7b",
+      "size": 2
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "state_b.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 12,
+    "changelog": {
+     "sha256": "8ee40b86b77a72fbe26e47309456344f49d3be212eba7461b2c6ae92a5075039",
+     "size": 188
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "AeroGame.exe",
+      "sha256": "ab698e03dca6ae4d15a1af3135850f38bb7ed87f9e28807744dec114878da60b",
+      "size": 2
+     },
+     {
+      "path": "AeroUpdater.exe",
+      "sha256": "dd0038b606775812eceaec84ca2582c54cf82953b27bbdd771b4416b875268c2",
+      "size": 2
+     },
+     {
+      "path": "app/comun.dll",
+      "sha256": "c031d1b39b78c11b85f9d9120cd209fc241a098e3e1e3579db14aece7e5950a2",
+      "size": 2
+     },
+     {
+      "path": "app/doar_in_B.dll",
+      "sha256": "c3e216d4f031bcace8f2876db4a34d1f8d6721ba26e7daafd4b91af7316c39cd",
+      "size": 2
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  },
+  "state_c.agupdate": {
+   "has_changelog": true,
+   "launcher": "ok",
+   "manifest": {
+    "arch": "x64",
+    "build": 13,
+    "changelog": {
+     "sha256": "bf8fde3f3f75e948a5f16b1ef1172f3540b65e9014ab9f924ae4ed6e07339fb5",
+     "size": 188
+    },
+    "channel": "stable",
+    "files": [
+     {
+      "path": "AeroGame.exe",
+      "sha256": "061b12157032b065c6092194cfdc264f7816d6e073a90e8e0e02243d1a355a20",
+      "size": 2
+     },
+     {
+      "path": "AeroUpdater.exe",
+      "sha256": "0b37cca824c44404997386b4df6cdb9ccd0c52f1c192e566b17fa0231fec7ef2",
+      "size": 2
+     },
+     {
+      "path": "app/comun.dll",
+      "sha256": "6ceea244312ce573820c8a14db49f3233c58a0cfdb298757c9ad4d08a1786e70",
+      "size": 2
+     },
+     {
+      "path": "app/doar_in_C.dll",
+      "sha256": "e8e2e238745405fdeaf6236ab79fe24083407e48f7ba264deb6537d98ea2cbd2",
+      "size": 2
+     }
+    ],
+    "format": 1,
+    "min_build": 0,
+    "min_windows": "6.1",
+    "name": "ALEXANDRIA",
+    "product": "Aero Game Launcher",
+    "rev": 0,
+    "version": "V1.0"
+   },
+   "python": []
+  }
+ },
+ "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+}

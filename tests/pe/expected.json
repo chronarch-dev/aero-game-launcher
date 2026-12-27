@@ -1,0 +1,673 @@
+{
+ "comment": "written by tests/pe/make_corpus.py from tools/exe_probe.py; do not edit",
+ "files": {
+  "gol.bin": {
+   "kind": "not-exe"
+  },
+  "le.bin": {
+   "format": "LE",
+   "kind": "other"
+  },
+  "lx.bin": {
+   "format": "LX",
+   "kind": "other"
+  },
+  "mz_doar_semnatura.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "mz_dos.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "mz_lfanew_dupa_sfarsit.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "mz_lfanew_la_limita.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "mz_lfanew_sub_0x40.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "mz_pe_fara_zerouri.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "mz_semnatura_alta.bin": {
+   "format": "MZ",
+   "kind": "MS-DOS"
+  },
+  "ne_os2.bin": {
+   "format": "NE",
+   "kind": "16-bit",
+   "target_os": "OS/2"
+  },
+  "ne_tinta_necunoscuta.bin": {
+   "format": "NE",
+   "kind": "16-bit",
+   "target_os": "?"
+  },
+  "ne_trunchiat.bin": {
+   "format": "NE",
+   "kind": "16-bit",
+   "target_os": "?"
+  },
+  "ne_windows.bin": {
+   "format": "NE",
+   "kind": "16-bit",
+   "target_os": "Windows"
+  },
+  "net_32_cerut.bin": {
+   "clr_flags": 3,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32",
+   "imports": [
+    "mscoree.dll"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_32_preferat.bin": {
+   "clr_flags": 131075,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32",
+   "imports": [
+    "mscoree.dll"
+   ],
+   "kind": ".NET (32-bit preferred)",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_32_preferat_fara_ilonly.bin": {
+   "clr_flags": 131074,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32",
+   "imports": [
+    "mscoree.dll"
+   ],
+   "kind": ".NET (32-bit preferred)",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_anycpu.bin": {
+   "clr_flags": 1,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32",
+   "imports": [
+    "mscoree.dll"
+   ],
+   "kind": ".NET (AnyCPU)",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_arm64.bin": {
+   "clr_flags": 1,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32+",
+   "imports": [],
+   "kind": "ARM64",
+   "large_address_aware": false,
+   "machine": "ARM64",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_clr_dupa_sfarsit.bin": {
+   "clr_flags": 0,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_flaguri_zero.bin": {
+   "clr_flags": 0,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32",
+   "imports": [
+    "mscoree.dll"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "net_x64.bin": {
+   "clr_flags": 1,
+   "dll": false,
+   "dotnet": true,
+   "format": "PE32+",
+   "imports": [],
+   "kind": "64-bit",
+   "large_address_aware": true,
+   "machine": "x64",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe32_x86_gui.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [
+    "kernel32.dll",
+    "user32.dll",
+    "d3d9.dll",
+    "xinput1_3.dll (delay)"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": true,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe32p_x64_consola.bin": {
+   "dll": false,
+   "format": "PE32+",
+   "imports": [
+    "KERNEL32.dll"
+   ],
+   "kind": "64-bit",
+   "large_address_aware": true,
+   "machine": "x64",
+   "os_version": "10.0",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "console",
+   "subsystem_version": "10.0",
+   "timestamp": 1600000000
+  },
+  "pe_200_de_sectiuni.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s34",
+    "s35",
+    "s36",
+    "s37",
+    "s38",
+    "s39",
+    "s40",
+    "s41",
+    "s42",
+    "s43",
+    "s44",
+    "s45",
+    "s46",
+    "s47",
+    "s48",
+    "s49",
+    "s50",
+    "s51",
+    "s52",
+    "s53",
+    "s54",
+    "s55",
+    "s56",
+    "s57",
+    "s58",
+    "s59",
+    "s60",
+    "s61",
+    "s62",
+    "s63",
+    "s64",
+    "s65",
+    "s66",
+    "s67",
+    "s68",
+    "s69",
+    "s70",
+    "s71",
+    "s72",
+    "s73",
+    "s74",
+    "s75",
+    "s76",
+    "s77",
+    "s78",
+    "s79",
+    "s80",
+    "s81",
+    "s82",
+    "s83",
+    "s84",
+    "s85",
+    "s86",
+    "s87",
+    "s88",
+    "s89",
+    "s90",
+    "s91",
+    "s92",
+    "s93"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_antet_trunchiat.bin": {
+   "error": "bad optional header",
+   "format": "PE",
+   "kind": "other"
+  },
+  "pe_arm64.bin": {
+   "dll": false,
+   "format": "PE32+",
+   "imports": [
+    "kernel32.dll"
+   ],
+   "kind": "ARM64",
+   "large_address_aware": false,
+   "machine": "ARM64",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_armnt.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "other",
+   "large_address_aware": false,
+   "machine": "ARMNT",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_bloc_64k.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [
+    "biblioteca_00_de_test.dll",
+    "biblioteca_01_de_test.dll",
+    "biblioteca_02_de_test.dll",
+    "biblioteca_03_de_test.dll",
+    "biblioteca_04_de_test.dll",
+    "biblioteca_05_de_test.dll",
+    "biblioteca_06_de_test.dll",
+    "biblioteca_07_de_test.dll",
+    "biblioteca_08_de_test.dll",
+    "biblioteca_09_de_test.dll",
+    "biblioteca_10_de_test.dll",
+    "d3dx9_43.dll (delay)",
+    "xinput1_3.dll (delay)"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_dll.bin": {
+   "dll": true,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_doar_magic.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "None.None",
+   "sections": [],
+   "subsystem": "None",
+   "subsystem_version": "None.None",
+   "timestamp": 1600000000
+  },
+  "pe_ia64.bin": {
+   "dll": false,
+   "format": "PE32+",
+   "imports": [],
+   "kind": "other",
+   "large_address_aware": false,
+   "machine": "IA64",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_import_dupa_sfarsit.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_import_neterminat.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_import_nume_zero.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [
+    "kernel32.dll",
+    "ddraw.dll"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_import_rva_in_afara.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [
+    "kernel32.dll",
+    "winmm.dll"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_lfanew_minus_5.bin": {
+   "error": "bad optional header",
+   "format": "PE",
+   "kind": "other"
+  },
+  "pe_magic_gresit.bin": {
+   "error": "bad optional header",
+   "format": "PE",
+   "kind": "other"
+  },
+  "pe_masina_necunoscuta.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "other",
+   "large_address_aware": false,
+   "machine": "0x1c0",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_nrva_13.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [
+    "kernel32.dll"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_nrva_urias.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [
+    "kernel32.dll"
+   ],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_nume_sectiuni_ciudate.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".t\ufffdxt",
+    "12345678",
+    "UPX0"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_sectiuni_trunchiate.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "6.1",
+   "sections": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".tls"
+   ],
+   "subsystem": "gui",
+   "subsystem_version": "6.1",
+   "timestamp": 1600000000
+  },
+  "pe_subsistem_altul.bin": {
+   "dll": false,
+   "format": "PE32",
+   "imports": [],
+   "kind": "32-bit",
+   "large_address_aware": false,
+   "machine": "x86",
+   "os_version": "4.0",
+   "sections": [
+    ".text",
+    ".rdata"
+   ],
+   "subsystem": "16",
+   "subsystem_version": "5.1",
+   "timestamp": 1600000000
+  },
+  "un_octet.bin": {
+   "kind": "not-exe"
+  },
+  "zip.bin": {
+   "kind": "not-exe"
+  },
+  "zm.bin": {
+   "kind": "not-exe"
+  }
+ }
+}

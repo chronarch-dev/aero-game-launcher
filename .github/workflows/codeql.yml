@@ -1,0 +1,63 @@
+# Code scanning (CodeQL, free for public repositories): the C++ launcher, the Python tools and these workflows.
+name: codeql
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["changelog/**", "**.md"]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  cpp:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is there code yet?
+        id: has
+        shell: pwsh
+        run: |
+          "code=$([bool](Test-Path AeroGameLauncher.sln))".ToLower() | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+
+      - uses: github/codeql-action/init@v3
+        if: steps.has.outputs.code == 'true'
+        with:
+          languages: c-cpp
+          build-mode: manual
+          queries: security-extended
+
+      - uses: microsoft/setup-msbuild@v2
+        if: steps.has.outputs.code == 'true'
+
+      - name: Build for analysis
+        if: steps.has.outputs.code == 'true'
+        run: msbuild AeroGameLauncher.sln /m /nologo /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+
+      - uses: github/codeql-action/analyze@v3
+        if: steps.has.outputs.code == 'true'
+        with:
+          category: c-cpp
+
+  tools:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        language: [python, actions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: ${{ matrix.language }}

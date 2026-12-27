@@ -1,0 +1,5 @@
+// Aero Game Launcher - resources of AeroGame.exe (the manifest is added by the linker: msbuild\aero.manifest).
+#include "common/NumeExe.h"
+#define AERO_RC_DESCRIPTION "Aero Game Launcher"
+#define AERO_RC_FILENAME AERO_EXE
+#include "common/version.rc2"

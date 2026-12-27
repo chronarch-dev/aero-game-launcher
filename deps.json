@@ -1,0 +1,27 @@
+{
+ "about": "Third-party code built into the launcher. Pinned by version AND SHA-256; tools/fetch_deps.py refuses anything else. 'commit' is the git commit of the tag. Add a library only after the author approves it.",
+ "deps": [
+  {
+   "name": "monocypher",
+   "purpose": "Ed25519 signature check of updates and of the security status (optional/monocypher-ed25519.c)",
+   "license": "BSD-2-Clause OR CC0-1.0",
+   "repo": "LoupVaillant/Monocypher",
+   "version": "4.0.3",
+   "url": "https://github.com/LoupVaillant/Monocypher/releases/download/4.0.3/monocypher-4.0.3.tar.gz",
+   "sha256": "8cc9bc341a66249016db9bd70e9142d8d0aef9945973744b1ac05dbc55d8ee66",
+   "commit": "ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f",
+   "dest": "third_party/monocypher"
+  },
+  {
+   "name": "mbedtls",
+   "purpose": "TLS fallback on Windows 7 when the built-in TLS 1.2 is not available",
+   "license": "Apache-2.0",
+   "repo": "Mbed-TLS/mbedtls",
+   "version": "",
+   "url": "",
+   "sha256": "",
+   "commit": "",
+   "dest": "third_party/mbedtls"
+  }
+ ]
+}

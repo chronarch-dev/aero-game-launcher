@@ -1,0 +1,12 @@
+// Aero Game Launcher - resources of AeroSetup.exe (the manifest is added by the linker: msbuild\aero.manifest).
+#include <windows.h>
+#include "resource.h"
+
+#define AERO_RC_DESCRIPTION "Aero Game Launcher Setup"
+#define AERO_RC_FILENAME "AeroSetup.exe"
+#include "common/version.rc2"
+
+#include "ferestre.rc2"
+
+// The package (only when built with /p:AeroPayload=...): out\obj\<Platform>\<Configuration>\AeroSetup\payload.rc2
+#include "payload.rc2"

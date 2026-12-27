@@ -1,0 +1,33 @@
+# Build output
+out/
+dist/
+build/
+*.obj
+*.pdb
+*.ilk
+*.ipdb
+*.iobj
+*.tlog
+*.lastbuildstate
+.vs/
+x64/
+Win32/
+Debug/
+Release/
+
+# Keys and secrets (the signing key lives only in GitHub secrets and offline)
+*.key
+*.pem
+*.pfx
+signing*.txt
+.env
+
+# Downloaded dependencies (tools/fetch_deps.py)
+.deps-cache/
+
+# Python / OS
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store

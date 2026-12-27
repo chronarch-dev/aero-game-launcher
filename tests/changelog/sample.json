@@ -1,0 +1,125 @@
+{
+ "version": "V1.0",
+ "build": 1,
+ "rev": 0,
+ "name": "SAMPLE",
+ "type": "pre-release",
+ "channel": "beta",
+ "tag": "v1.0-build1-sample",
+ "label": "V1.0 Build 1 (SAMPLE) Pre-release",
+ "files": [],
+ "note": "A sample for the tests, never published: the shape of changelog/<tag>.json.",
+ "sections": [
+  {
+   "title": "New",
+   "lines": [
+    "Graphics mode has a third choice, Auto.",
+    "The library shows what each game was made for."
+   ]
+  },
+  {
+   "title": "Squashed bugs",
+   "lines": [
+    "A game unpacked among the downloads keeps its own name."
+   ]
+  }
+ ],
+ "verificari": [
+  {
+   "cum": "auto",
+   "test": "ui.graphics_mode"
+  }
+ ],
+ "i18n": {
+  "ro": {
+   "note": "O mostră pentru teste, nepublicată niciodată: forma lui changelog/<tag>.json.",
+   "sections": [
+    {
+     "title": "Nou",
+     "lines": [
+      "Mod grafic are a treia variantă, Auto.",
+      "Biblioteca arată pentru ce a fost făcut fiecare joc."
+     ]
+    },
+    {
+     "title": "Bug-uri reparate",
+     "lines": [
+      "Un joc dezarhivat printre descărcări își păstrează numele."
+     ]
+    }
+   ]
+  },
+  "de": {
+   "note": "Ein Beispiel für die Tests, nie veröffentlicht: die Form von changelog/<tag>.json.",
+   "sections": [
+    {
+     "title": "Neu",
+     "lines": [
+      "Der Grafikmodus hat eine dritte Wahl: Auto.",
+      "Die Bibliothek zeigt, wofür jedes Spiel gemacht wurde."
+     ]
+    },
+    {
+     "title": "Behobene Fehler",
+     "lines": [
+      "Ein zwischen den Downloads entpacktes Spiel behält seinen Namen."
+     ]
+    }
+   ]
+  },
+  "es": {
+   "note": "Una muestra para las pruebas, nunca publicada: la forma de changelog/<tag>.json.",
+   "sections": [
+    {
+     "title": "Novedades",
+     "lines": [
+      "El modo gráfico tiene una tercera opción, Auto.",
+      "La biblioteca muestra para qué se hizo cada juego."
+     ]
+    },
+    {
+     "title": "Errores corregidos",
+     "lines": [
+      "Un juego descomprimido entre las descargas conserva su nombre."
+     ]
+    }
+   ]
+  },
+  "fr": {
+   "note": "Un exemple pour les tests, jamais publié\u00a0: la forme de changelog/<tag>.json.",
+   "sections": [
+    {
+     "title": "Nouveautés",
+     "lines": [
+      "Le mode graphique a un troisième choix, Auto.",
+      "La bibliothèque montre pour quoi chaque jeu a été fait."
+     ]
+    },
+    {
+     "title": "Bugs corrigés",
+     "lines": [
+      "Un jeu décompressé parmi les téléchargements garde son nom."
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "note": "نموذج للاختبارات، لا يُنشر أبدًا: شكل changelog/<tag>.json.",
+   "sections": [
+    {
+     "title": "جديد",
+     "lines": [
+      "أصبح لوضع الرسومات خيار ثالث: تلقائي.",
+      "تعرض المكتبة النظام الذي صُنعت له كل لعبة."
+     ]
+    },
+    {
+     "title": "الأخطاء المُصلحة",
+     "lines": [
+      "تحتفظ اللعبة التي فُك ضغطها بين التنزيلات باسمها."
+     ]
+    }
+   ]
+  }
+ }
+}

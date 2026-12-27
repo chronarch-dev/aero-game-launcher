@@ -1,0 +1,4 @@
+// Aero Game Launcher - AeroTests.exe has the installer's windows, to open them hidden and check them (test_setup.cpp).
+#include <windows.h>
+#include "../setup/resource.h"
+#include "../setup/ferestre.rc2"

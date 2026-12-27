@@ -1,0 +1,186 @@
+# Tag v* (e.g. v1.0-build1, v1.0-build15.1) -> build, sign, DRAFT release.
+# Every release stays a draft until it has been tested on two physical PCs; then it is published by hand, and only after that the site
+# gets what the launcher asks for (tools/new_release.py add, site_nou/construieste.py): never the other way around.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2022
+    strategy:
+      matrix:
+        include:
+          - platform: Win32
+            arch: x86
+          - platform: x64
+            arch: x64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install --disable-pip-version-check cryptography
+
+      - name: Read the changelog draft
+        id: info
+        shell: pwsh
+        run: |
+          $d = "changelog/${{ github.ref_name }}.json"
+          if (-not (Test-Path $d)) { throw "missing $d (run tools/new_release.py prepare <nr> before tagging)" }
+          python tools/new_release.py info $d | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+          if ($LASTEXITCODE -ne 0) { throw "the tag or the files of the draft are not what this version is called" }
+          python tools/changelog_registry.py check $d
+          if ($LASTEXITCODE -ne 0) { throw "changelog check failed" }
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build (${{ matrix.arch }})
+        run: msbuild AeroGameLauncher.sln /m /nologo /p:Configuration=Release /p:Platform=${{ matrix.platform }} /p:PlatformToolset=v143 /p:AeroLabel="${{ steps.info.outputs.label }}" /p:AeroChannel=${{ steps.info.outputs.channel }}
+
+      - name: Tests (${{ matrix.arch }})
+        run: '& ".\out\${{ matrix.platform }}\Release\AeroTests.exe"'
+
+      - name: Windows 7 guard
+        run: python tools/pe_check.py --arch ${{ matrix.arch }} "out/${{ matrix.platform }}/Release/app/*.exe" "out/${{ matrix.platform }}/Release/app/*.dll"
+
+      - name: Pack and sign the .agupdate
+        env:
+          AERO_SIGNING_KEY: ${{ secrets.AERO_SIGNING_KEY }}
+        run: >
+          python tools/agupdate.py pack out/${{ matrix.platform }}/Release/app
+          dist/${{ steps.info.outputs.base }}_${{ matrix.arch }}.agupdate
+          --version ${{ steps.info.outputs.version }} --build ${{ steps.info.outputs.build }}
+          --rev ${{ steps.info.outputs.rev }} --name ${{ steps.info.outputs.name }}
+          --channel ${{ steps.info.outputs.channel }} --arch ${{ matrix.arch }}
+          --changelog changelog/${{ github.ref_name }}.json
+
+      - name: Build the installer (same package inside)
+        shell: pwsh
+        run: |
+          # the same label as the solution build: otherwise the core library would build again with the default label
+          msbuild setup\AeroSetup.vcxproj /nologo /p:Configuration=Release /p:Platform=${{ matrix.platform }} /p:PlatformToolset=v143 `
+            "/p:AeroLabel=${{ steps.info.outputs.label }}" "/p:AeroChannel=${{ steps.info.outputs.channel }}" `
+            "/p:AeroPayload=$PWD\dist\${{ steps.info.outputs.base }}_${{ matrix.arch }}.agupdate"
+          if ($LASTEXITCODE -ne 0) { throw "installer build failed" }
+          Copy-Item out\${{ matrix.platform }}\Release\AeroSetup.exe "dist\${{ steps.info.outputs.installer }}_${{ matrix.arch }}.exe"
+          python tools/pe_check.py --arch ${{ matrix.arch }} "dist/${{ steps.info.outputs.installer }}_${{ matrix.arch }}.exe"
+          if ($LASTEXITCODE -ne 0) { throw "installer failed the Windows 7 guard" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install --disable-pip-version-check cryptography
+
+      - id: info
+        run: python tools/new_release.py info "changelog/${GITHUB_REF_NAME}.json" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+
+      - name: Checksums, names and signatures
+        env:
+          AERO_PUBLIC_KEY: ${{ vars.AERO_PUBLIC_KEY }}
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cd ..
+          python - <<'EOF'
+          import json, os, sys
+          d = json.load(open(f"changelog/{os.environ['GITHUB_REF_NAME']}.json", encoding="utf-8"))
+          have = sorted(f for f in os.listdir("dist") if f != "SHA256SUMS.txt")
+          if have != sorted(d["files"]):
+              sys.exit(f"file names differ from the plan:\n have {have}\n want {sorted(d['files'])}")
+          EOF
+          for f in dist/*.agupdate; do python tools/agupdate.py verify "$f" --pub "$AERO_PUBLIC_KEY"; done
+
+      - name: Provenance attestation (anyone can check the files were built here, from this code)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/*.exe
+            dist/*.agupdate
+
+      - name: Send the files to VirusTotal
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: python tools/virustotal_scan.py upload dist/*.exe dist/*.agupdate
+
+      - name: Candidate artifacts (for the real-hardware test; downloading these does not touch the public counter)
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-x64
+          path: |
+            dist/*_x64.exe
+            dist/*_x64.agupdate
+            dist/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-x86
+          path: |
+            dist/*_x86.exe
+            dist/*_x86.agupdate
+            dist/SHA256SUMS.txt
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: ${{ steps.info.outputs.label }}
+          TYPE: ${{ steps.info.outputs.type }}
+        run: |
+          python tools/new_release.py notes "changelog/${GITHUB_REF_NAME}.json" > notes.md
+          pre=""
+          if [ "$TYPE" != "stable" ] && [ "$TYPE" != "bugfix" ] && [ "$TYPE" != "security" ]; then pre="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --draft $pre --title "$LABEL" --notes-file notes.md --verify-tag
+
+      - name: Notify (a candidate waits for its test)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LABEL: ${{ steps.info.outputs.label }}
+        run: |
+          [ -z "$NTFY_TOPIC" ] && exit 0
+          curl -fsS -H "Title: Aero Game Launcher" -H "Tags: hourglass" \
+            -d "Candidate ready: $LABEL - waiting for the real-hardware test" "https://ntfy.sh/$NTFY_TOPIC"
+
+  failed:
+    needs: [build, draft]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -z "$NTFY_TOPIC" ] && exit 0
+          curl -fsS -H "Title: Aero Game Launcher" -H "Tags: warning" -H "Priority: high" \
+            -d "Build failed: ${GITHUB_REF_NAME}" "https://ntfy.sh/$NTFY_TOPIC"
